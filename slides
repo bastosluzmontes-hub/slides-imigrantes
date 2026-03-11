@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Apresentação: Direitos e Deveres dos Imigrantes</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+
+    <style>
+        /* Estilos Globais de Estrutura */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .presentation-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            background-color: #f8f9fa;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        /* Classes de Cores e Reutilizáveis de todos os slides */
+        .bg-gov-blue { background-color: #002776; }
+        .bg-gov-green { background-color: #009c3b; }
+        .bg-gov-yellow { background-color: #ffdf00; }
+        .text-gov-blue { color: #002776; }
+        .text-gov-green { color: #009c3b; }
+        .text-gov-yellow { color: #e6c800; }
+        .border-gov-green { border-color: #009c3b; }
+        .border-gov-blue { border-color: #002776; }
+
+        /* Navegação */
+        .nav-controls {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            background: rgba(0, 39, 118, 0.8);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .nav-btn:hover { background: #002776; }
+
+        /* CSS ESPECÍFICO SLIDE 1 */
+        .decor-strip-top { height: 8px; width: 100%; display: flex; }
+        .decor-strip-green { flex: 1; background-color: #009c3b; }
+        .decor-strip-yellow { flex: 1; background-color: #ffdf00; }
+        .decor-strip-blue { flex: 1; background-color: #002776; }
+        .header-bg { background-color: #002776; height: 120px; clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%); display: flex; align-items: center; padding-left: 60px; }
+        .main-content { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 40px; z-index: 10; }
+        .title-box { text-align: center; margin-bottom: 40px; position: relative; }
+        .title-box::after { content: ''; position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%); width: 150px; height: 4px; background-color: #ffdf00; }
+        .team-box { background-color: white; border-left: 5px solid #009c3b; padding: 25px 40px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); border-radius: 0 8px 8px 0; max-width: 800px; width: 100%; }
+        .shape-circle { position: absolute; border-radius: 50%; opacity: 0.1; }
+        .circle-1 { width: 300px; height: 300px; background-color: #009c3b; top: 150px; left: -100px; }
+        .circle-2 { width: 400px; height: 400px; background-color: #002776; bottom: -150px; right: -100px; }
+
+        /* CSS ESPECÍFICO SLIDE 2, 3, 4, 5, 6, 7 */
+        .header-bar { background-color: #002776; height: 80px; display: flex; align-items: center; padding: 0 60px; position: relative; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); z-index: 20; }
+        .content-wrapper { flex: 1; padding: 40px 60px; display: flex; position: relative; z-index: 10; height: calc(100% - 88px); }
+        .decor-strip-item { flex: 1; }
+        .shape-bg { position: absolute; z-index: 0; opacity: 0.05; }
+        .info-card { background-color: white; border-radius: 8px; padding: 20px 25px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border-left: 6px solid #009c3b; display: flex; align-items: flex-start; }
+        .feature-box { background-color: #002776; color: white; padding: 30px; border-radius: 12px; position: relative; overflow: hidden; }
+        .feature-big-text { font-size: 64px; font-weight: 800; line-height: 1; margin-bottom: 10px; color: #ffdf00; }
+        .column-card { flex: 1; background-color: white; border-radius: 12px; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); position: relative; overflow: hidden; display: flex; flex-direction: column; }
+        .bg-watermark { position: absolute; opacity: 0.05; pointer-events: none; z-index: 0; }
+    </style>
+</head>
+<body>
+
+    <div class="presentation-container">
+        
+        <div class="slide active" id="slide1">
+            <div class="decor-strip-top">
+                <div class="decor-strip-green"></div><div class="decor-strip-yellow"></div><div class="decor-strip-blue"></div><div class="decor-strip-green"></div>
+            </div>
+            <div class="header-bg">
+                <div class="flex items-center text-white">
+                    <i class="fas fa-globe-americas text-3xl mr-3 text-yellow-400"></i>
+                    <h3 class="text-xl font-light tracking-wider uppercase">Cidadania e Migração</h3>
+                </div>
+            </div>
+            <div class="shape-circle circle-1"></div><div class="shape-circle circle-2"></div>
+            <div class="main-content">
+                <div class="title-box">
+                    <h2 class="text-gov-green text-xl font-bold uppercase tracking-widest mb-2">Apresentação do Tema</h2>
+                    <h1 class="text-gov-blue text-5xl font-extrabold mb-4 leading-tight">Direitos e Deveres dos<br/>Imigrantes no Brasil</h1>
+                    <p class="text-gray-600 text-2xl font-light">Baseado na Lei de Migração (Lei nº 13.445/2017)</p>
+                </div>
+                <div class="team-box mt-8">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-gov-blue rounded-full p-2 mr-3 text-white"><i class="fas fa-users"></i></div>
+                        <h3 class="text-gov-blue text-xl font-bold uppercase">Componentes do Grupo</h3>
+                    </div>
+                    <div class="grid grid-cols-2 gap-x-12 gap-y-4">
+                        <div class="flex items-center"><i class="fas fa-check text-green-500 mr-2 text-sm"></i><p class="text-gray-800 font-medium text-lg">Enzo Gustavo</p></div>
+                        <div class="flex items-center"><i class="fas fa-check text-green-500 mr-2 text-sm"></i><p class="text-gray-800 font-medium text-lg">Gustavo</p></div>
+                        <div class="flex items-center"><i class="fas fa-check text-green-500 mr-2 text-sm"></i><p class="text-gray-800 font-medium text-lg">Bernardo</p></div>
+                        <div class="flex items-center"><i class="fas fa-check text-green-500 mr-2 text-sm"></i><p class="text-gray-800 font-medium text-lg">Luiz Arthur</p></div>
+                        <div class="flex items-center"><i class="fas fa-check text-green-500 mr-2 text-sm"></i><p class="text-gray-800 font-medium text-lg">Miguel Costa</p></div>
+                        <div class="flex items-center"><i class="fas fa-check text-green-500 mr-2 text-sm"></i><p class="text-gray-800 font-medium text-lg">João Arthur</p></div>
+                    </div>
+                </div>
+            </div>
+            <div class="absolute bottom-0 w-full h-3 bg-gov-blue"></div>
+        </div>
+
+        <div class="slide" id="slide2">
+            <div class="decor-strip-top">
+                <div class="decor-strip-item bg-gov-green"></div><div class="decor-strip-item bg-gov-yellow"></div><div class="decor-strip-item bg-gov-blue"></div><div class="decor-strip-item bg-gov-green"></div>
+            </div>
+            <div class="header-bar">
+                <div class="flex items-center text-white w-full justify-between">
+                    <div class="flex items-center"><i class="fas fa-balance-scale text-2xl mr-3 text-yellow-400"></i><h2 class="text-lg font-bold uppercase tracking-wider">Marco Legal</h2></div>
+                </div>
+            </div>
+            <div class="content-wrapper gap-10">
+                <div class="w-1/3 flex flex-col justify-center">
+                    <div class="feature-box shadow-xl mb-6">
+                        <div class="feature-big-text">LEI 13.445</div>
+                        <div class="text-2xl font-bold mb-4 text-white">de 2017</div>
+                        <p class="text-white opacity-90 leading-relaxed">Lei de Migração: regula a entrada e estada no Brasil.</p>
+                    </div>
+                </div>
+                <div class="w-2/3 flex flex-col justify-center gap-4">
+                    <div class="info-card"><div class="mr-4 text-gov-green"><i class="fas fa-hands-helping text-3xl"></i></div><div><h3 class="font-bold">Objetivos</h3><p class="text-sm">Promover acolhimento humanitário e integração social.</p></div></div>
+                    <div class="info-card" style="border-left-color: #002776;"><div class="mr-4 text-gov-blue"><i class="fas fa-gavel text-3xl"></i></div><div><h3 class="font-bold">Princípios</h3><p class="text-sm">Não discriminação e proteção dos Direitos Humanos.</p></div></div>
+                </div>
+            </div>
+            <div class="absolute bottom-0 w-full h-3 bg-gov-blue"></div>
+        </div>
+
+        <div class="slide" id="slide3">
+            <div class="decor-strip-top">
+                <div class="decor-strip-item bg-gov-green"></div><div class="decor-strip-item bg-gov-yellow"></div><div class="decor-strip-item bg-gov-blue"></div><div class="decor-strip-item bg-gov-green"></div>
+            </div>
+            <div class="header-bar">
+                <div class="flex items-center text-white w-full justify-between"><div class="flex items-center"><i class="fas fa-hand-holding-heart text-2xl mr-3 text-yellow-400"></i><h2 class="text-xl font-bold uppercase tracking-wider">Direitos Fundamentais (Parte 1)</h2></div></div>
+            </div>
+            <div class="content-wrapper gap-8">
+                <div class="column-card border-t-8 border-gov-green p-6">
+                    <h2 class="text-2xl font-bold text-gov-green mb-4"><i class="fas fa-plus-circle mr-2"></i>Saúde (SUS)</h2>
+                    <ul class="space-y-4">
+                        <li class="flex items-start"><i class="fas fa-check text-gov-green mt-1 mr-2"></i><span>Atendimento Universal e Gratuito</span></li>
+                        <li class="flex items-start"><i class="fas fa-check text-gov-green mt-1 mr-2"></i><span>Urgência e Emergência</span></li>
+                        <li class="flex items-start"><i class="fas fa-check text-gov-green mt-1 mr-2"></i><span>Sem discriminação documental</span></li>
+                    </ul>
+                </div>
+                <div class="column-card border-t-8 border-gov-blue p-6">
+                    <h2 class="text-2xl font-bold text-gov-blue mb-4"><i class="fas fa-graduation-cap mr-2"></i>Educação Pública</h2>
+                    <ul class="space-y-4">
+                        <li class="flex items-start"><i class="fas fa-check text-gov-blue mt-1 mr-2"></i><span>Acesso à Rede Pública e Universidades</span></li>
+                        <li class="flex items-start"><i class="fas fa-check text-gov-blue mt-1 mr-2"></i><span>Permanência Assegurada</span></li>
+                        <li class="flex items-start"><i class="fas fa-check text-gov-blue mt-1 mr-2"></i><span>Acolhimento Linguístico</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="absolute bottom-0 w-full h-3 bg-gov-blue"></div>
+        </div>
+
+        <div class="slide" id="slide4">
+            <div class="decor-strip-top">
+                <div class="decor-strip-item bg-gov-green"></div><div class="decor-strip-item bg-gov-yellow"></div><div class="decor-strip-item bg-gov-blue"></div><div class="decor-strip-item bg-gov-green"></div>
+            </div>
+            <div class="header-bar">
+                <div class="flex items-center text-white w-full justify-between"><div class="flex items-center"><i class="fas fa-briefcase text-2xl mr-3 text-yellow-400"></i><h2 class="text-xl font-bold uppercase tracking-wider">Direitos Fundamentais (Parte 2)</h2></div></div>
+            </div>
+            <div class="content-wrapper gap-8">
+                <div class="column-card border-t-8 border-gov-green p-6">
+                    <h2 class="text-2xl font-bold text-gov-green mb-4">Trabalho Formal</h2>
+                    <p class="mb-4 text-sm text-gray-600">Igualdade de condições e carteira de trabalho (CTPS).</p>
+                    <ul class="space-y-2 text-sm">
+                        <li><i class="fas fa-check text-gov-green mr-2"></i>Salário mínimo e 13º</li>
+                        <li><i class="fas fa-check text-gov-green mr-2"></i>FGTS e Previdência</li>
+                    </ul>
+                </div>
+                <div class="column-card border-t-8 border-gov-blue p-6">
+                    <h2 class="text-2xl font-bold text-gov-blue mb-4">Liberdade Religiosa</h2>
+                    <p class="mb-4 text-sm text-gray-600">Livre manifestação e respeito à diversidade cultural.</p>
+                    <ul class="space-y-2 text-sm">
+                        <li><i class="fas fa-check text-gov-blue mr-2"></i>Proteção aos locais de culto</li>
+                        <li><i class="fas fa-check text-gov-blue mr-2"></i>Direito inviolável de fé</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="absolute bottom-0 w-full h-3 bg-gov-blue"></div>
+        </div>
+
+        <div class="slide" id="slide5">
+            <div class="decor-strip-top">
+                <div class="decor-strip-item bg-gov-green"></div><div class="decor-strip-item bg-gov-yellow"></div><div class="decor-strip-item bg-gov-blue"></div><div class="decor-strip-item bg-gov-green"></div>
+            </div>
+            <div class="header-bar"><div class="flex items-center text-white px-10"><h2 class="text-xl font-bold uppercase">Direitos Fundamentais (Parte 3)</h2></div></div>
+            <div class="content-wrapper gap-10">
+                <div class="flex-1 bg-white p-10 rounded-xl shadow-lg border-t-8 border-gov-blue">
+                    <h3 class="text-2xl font-bold mb-6">Igualdade de Direitos (Art. 4º)</h3>
+                    <p class="text-gray-700 leading-relaxed">O migrante tem assegurada a inviolabilidade do direito à vida, liberdade e segurança em igualdade com os nacionais.</p>
+                    <div class="mt-8 p-4 bg-yellow-50 border-l-4 border-yellow-400">
+                        <p class="italic text-sm">"Não criminalização da migração" - Art 3º.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="absolute bottom-0 w-full h-3 bg-gov-blue"></div>
+        </div>
+
+        <div class="slide" id="slide6">
+            <div class="decor-strip-top">
+                <div class="decor-strip-item bg-gov-green"></div><div class="decor-strip-item bg-gov-yellow"></div><div class="decor-strip-item bg-gov-blue"></div><div class="decor-strip-item bg-gov-green"></div>
+            </div>
+            <div class="header-bar"><div class="flex items-center text-white px-10"><h2 class="text-xl font-bold uppercase">Deveres e Obrigações</h2></div></div>
+            <div class="content-wrapper p-10 gap-6 flex-col">
+                <div class="flex items-center bg-white p-4 rounded shadow border-l-8 border-gov-green"><i class="fas fa-gavel text-2xl mr-4 text-gov-green"></i><div><h4 class="font-bold">Respeitar as Leis</h4><p class="text-sm">Seguir a Constituição e normas nacionais.</p></div></div>
+                <div class="flex items-center bg-white p-4 rounded shadow border-l-8 border-gov-blue"><i class="fas fa-passport text-2xl mr-4 text-gov-blue"></i><div><h4 class="font-bold">Regularizar Documentos</h4><p class="text-sm">Manter registro na Polícia Federal (CRNM).</p></div></div>
+                <div class="flex items-center bg-white p-4 rounded shadow border-l-8 border-gov-yellow"><i class="fas fa-file-invoice-dollar text-2xl mr-4 text-yellow-500"></i><div><h4 class="font-bold">Obrigações Civis</h4><p class="text-sm">CPF e impostos quando aplicável.</p></div></div>
+            </div>
+            <div class="absolute bottom-0 w-full h-3 bg-gov-blue"></div>
+        </div>
+
+        <div class="slide" id="slide7">
+            <div class="decor-strip-top">
+                <div class="decor-strip-item bg-gov-green"></div><div class="decor-strip-item bg-gov-yellow"></div><div class="decor-strip-item bg-gov-blue"></div><div class="decor-strip-item bg-gov-green"></div>
+            </div>
+            <div class="header-bar"><div class="flex items-center text-white px-10"><h2 class="text-xl font-bold uppercase">Conclusão</h2></div></div>
+            <div class="content-wrapper p-10 flex-col items-center justify-center text-center">
+                <h1 class="text-4xl font-extrabold text-gov-blue mb-6">Síntese Final</h1>
+                <div class="max-w-2xl bg-white p-8 rounded-xl shadow-2xl">
+                    <p class="text-xl italic text-gray-700">"A integração se constrói com respeito mútuo e informação. O Brasil reafirma seu compromisso como nação acolhedora."</p>
+                    <div class="mt-8">
+                        <span class="bg-gov-blue text-white px-8 py-3 rounded-full font-bold">OBRIGADO!</span>
+                    </div>
+                </div>
+                <p class="mt-10 text-gray-400 uppercase tracking-widest text-xs">Equipe: Enzo, Gustavo, Bernardo, Luiz, Miguel e João</p>
+            </div>
+            <div class="absolute bottom-0 w-full h-3 bg-gov-blue"></div>
+        </div>
+
+        <div class="nav-controls">
+            <button class="nav-btn" onclick="changeSlide(-1)"><i class="fas fa-chevron-left"></i></button>
+            <button class="nav-btn" onclick="changeSlide(1)"><i class="fas fa-chevron-right"></i></button>
+        </div>
+
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 7;
+
+        function changeSlide(direction) {
+            document.getElementById(`slide${currentSlide}`).classList.remove('active');
+            currentSlide += direction;
+            if (currentSlide > totalSlides) currentSlide = 1;
+            if (currentSlide < 1) currentSlide = totalSlides;
+            document.getElementById(`slide${currentSlide}`).classList.add('active');
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === "ArrowRight") changeSlide(1);
+            if (e.key === "ArrowLeft") changeSlide(-1);
+        });
+    </script>
+</body>
+</html>
